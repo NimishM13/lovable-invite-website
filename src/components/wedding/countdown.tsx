@@ -67,11 +67,11 @@ export function CountdownDigits() {
           ))}
         </div>
       )}
-      {targetText && (
+      {/* {targetText && (
         <p className="countdown-note">
           {remaining?.total === 0 ? "Began" : "Until"} {targetText}
         </p>
-      )}
+      )} */}
     </>
   );
 }

@@ -10,12 +10,24 @@ import {
 } from "@/config/wedding";
 
 describe("Wedding invitation", () => {
-  it("counts down to the Phere at 3:00 PM IST on 24 January", () => {
+  it("counts down to the Phere at 1:30 PM IST on 24 January", () => {
     const phere = weddingEvents.find((event) => event.id === "phere");
     expect(weddingSettings.countdownTarget).toBe(phere?.start);
     expect(
-      remainingTime(weddingSettings.countdownTarget, Date.parse("2027-01-23T09:30:00Z"))?.values,
+      remainingTime(weddingSettings.countdownTarget, Date.parse("2027-01-23T08:00:00Z"))?.values,
     ).toEqual([1, 0, 0, 0]);
+  });
+  it("follows the family's confirmed schedule", () => {
+    const at = (title: string) => ceremonies().find((slot) => slot.title === title);
+    expect(at("Ganesh Pooja")?.start).toBe("2027-01-23T08:00:00+05:30");
+    expect(at("Sagai & Haldi Carnival")?.start).toBe("2027-01-23T11:30:00+05:30");
+    expect(at("Sangeet & DJ")?.start).toBe("2027-01-23T20:00:00+05:30");
+    expect(at("Baarat")?.start).toBe("2027-01-24T10:00:00+05:30");
+    expect(at("Sacred Wedding Phere")?.start).toBe("2027-01-24T13:30:00+05:30");
+    expect(at("Reception")?.start).toBe("2027-01-24T20:00:00+05:30");
+    expect(
+      ceremonies().map((slot) => slot.time).filter((time) => /11:30|8:00 PM|1:30 PM/.test(time)),
+    ).toEqual(["11:30 AM onwards", "8:00 PM onwards", "1:30 PM", "8:00 PM onwards"]);
   });
   it("never shows negative values after the celebration begins", () => {
     const result = remainingTime(

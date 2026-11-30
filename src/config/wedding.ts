@@ -8,7 +8,7 @@ import baarat from "@/assets/baarat.webp";
 import reception from "@/assets/reception.webp";
 import receptionNight from "@/assets/reception-night.webp";
 import phere from "@/assets/phere.webp";
-import sohnneyaa from "@/assets/audio/sohnneyaa.mp3";
+import weddingSong from "@/assets/audio/wedding-song.mp3";
 
 /**
  * Single source of truth for everything a guest reads.
@@ -23,7 +23,7 @@ export const weddingSettings = {
   /** Public URL of the deployed invitation; used for absolute share/preview links. Leave "" to use the current page URL. */
   siteUrl: "https://wedding-invite-black-ten.vercel.app",
   /** The countdown counts to this moment (ISO 8601 with IST offset): the Phere on the wedding day. */
-  countdownTarget: "2027-01-24T15:00:00+05:30",
+  countdownTarget: "2027-01-24T13:30:00+05:30",
   countdownLabel: "until the wedding day",
   /** The three gold seals guests scratch to reveal the date (shown after reveal, with the countdown). */
   saveTheDate: [
@@ -50,7 +50,7 @@ export const weddingSettings = {
   closing: "Your presence will make these moments even more special.",
   illustrations: { cover, coverWide, opening, finale: reception },
   /** Background song: starts when the guest taps the seal, loops, and has a play/pause button. */
-  music: { src: sohnneyaa, title: "Sohnneyaa (The Wedding Version)" },
+  music: { src: weddingSong, title: "Our wedding song" },
 };
 
 export type FamilySide = {
@@ -185,9 +185,8 @@ export const weddingEvents: WeddingEvent[] = [
     displayTitle: "Riwaaz & Rang",
     date: "23 January 2027",
     day: "23",
-    time: "12:30 PM – 3:30 PM",
-    start: "2027-01-23T12:30:00+05:30",
-    end: "2027-01-23T15:30:00+05:30",
+    time: "11:30 AM onwards",
+    start: "2027-01-23T11:30:00+05:30",
     venueId: "vallabha-garden",
     theme: "turmeric",
     layout: "canvas",
@@ -203,8 +202,7 @@ export const weddingEvents: WeddingEvent[] = [
     date: "23 January 2027",
     day: "23",
     time: "8:00 PM onwards",
-    start: "2027-01-23T21:00:00+05:30",
-    end: "2027-01-23T23:00:00+05:30",
+    start: "2027-01-23T20:00:00+05:30",
     venueId: "vallabha-garden",
     theme: "evening",
     layout: "canvas",
@@ -235,8 +233,8 @@ export const weddingEvents: WeddingEvent[] = [
     displayTitle: "Saat Phere, Ek Safar",
     date: "24 January 2027",
     day: "24",
-    time: "3:00 PM",
-    start: "2027-01-24T15:00:00+05:30",
+    time: "1:30 PM",
+    start: "2027-01-24T13:30:00+05:30",
     venueId: "vallabha-garden",
     theme: "sacred",
     layout: "canvas",
@@ -252,8 +250,8 @@ export const weddingEvents: WeddingEvent[] = [
     displayTitle: "Milne Ki Mehfil",
     date: "24 January 2027",
     day: "24",
-    time: "7:30 PM onwards",
-    start: "2027-01-24T19:30:00+05:30",
+    time: "8:00 PM onwards",
+    start: "2027-01-24T20:00:00+05:30",
     venueId: "vallabha-garden",
     theme: "moonlit",
     layout: "split",
