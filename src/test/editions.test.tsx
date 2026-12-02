@@ -22,21 +22,21 @@ describe("Groom-side and bride-side invitations", () => {
     ]);
   });
 
-  it("adds Mayra and replaces Baarat with Baarat Swaagat on the bride side", () => {
+  it("adds Mayra and replaces Baarat with Baarat Swaagat (11:30 AM) on the bride side", () => {
     expect(titles("bride")).toEqual([
       "23 8:00 AM Ganesh Pooja",
       "23 9:00 AM – 10:30 AM Chalk / Kalash",
       "23 11:30 AM onwards Sagai & Haldi Carnival",
       "23 4:00 PM Mayra",
       "23 8:00 PM onwards Sangeet & DJ",
-      "24 12:00 PM Baarat Swaagat",
+      "24 11:30 AM Baarat Swaagat",
       "24 1:30 PM Sacred Wedding Phere",
       "24 8:00 PM onwards Reception",
     ]);
     const all = ceremonies(invites.bride.events);
     expect(all.find((slot) => slot.title === "Mayra")?.start).toBe("2027-01-23T16:00:00+05:30");
     expect(all.find((slot) => slot.title === "Baarat Swaagat")?.start).toBe(
-      "2027-01-24T12:00:00+05:30",
+      "2027-01-24T11:30:00+05:30",
     );
     const starts = all.map((slot) => Date.parse(slot.start));
     expect(starts).toEqual([...starts].sort((a, b) => a - b));
