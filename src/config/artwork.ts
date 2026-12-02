@@ -4,6 +4,14 @@ const resized = import.meta.glob<string>("../assets/responsive/*.webp", {
   import: "default",
 });
 
+/** Originals that are not 1536px wide (portrait paintings and the opening artwork). */
+const originalWidths: Record<string, number> = {
+  "wedding-cover": 1024,
+  "ganesh-opening": 1024,
+  mayra: 1088,
+  "baarat-swaagat": 1088,
+};
+
 const sources = new Map(
   Object.entries(originals).map(([path, src]) => {
     const name = path.split("/").pop()?.replace(".webp", "");
@@ -15,7 +23,7 @@ const sources = new Map(
       {
         srcSet:
           small && medium
-            ? `${small} 480w, ${medium} 800w, ${src} ${name === "wedding-cover" || name === "ganesh-opening" ? 1024 : 1536}w`
+            ? `${small} 480w, ${medium} 800w, ${src} ${(name && originalWidths[name]) ?? 1536}w`
             : undefined,
         mobile,
       },

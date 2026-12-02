@@ -1,12 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import {
-  celebrationDays,
-  ceremonies,
-  weddingEvents,
-  type CelebrationDay,
-  type WeddingEvent,
-} from "@/config/wedding";
+import { ceremonies, type CelebrationDay, type WeddingEvent } from "@/config/wedding";
+import { useEdition } from "./edition";
 import { ArtPicture, VenueLink } from "./primitives";
 import { ArchOutline, Diya, FloralCorner, LotusDivider, Mandala, Petals, Toran } from "./ornaments";
 
@@ -173,6 +168,7 @@ export function EventChapter({ event, index }: { event: WeddingEvent; index: num
 }
 
 export function Celebrations() {
+  const { events, days } = useEdition();
   return (
     <div id="celebrations" className="celebrations section-anchor">
       <header className="celebrations-intro" data-reveal>
@@ -186,13 +182,13 @@ export function Celebrations() {
           would be honoured to have you with us for every one.
         </p>
       </header>
-      {celebrationDays.map((day) => (
+      {days.map((day) => (
         <div key={day.day} className="celebration-day">
           <DayDivider day={day} />
-          {weddingEvents
+          {events
             .filter((event) => event.day === day.day)
             .map((event) => (
-              <EventChapter key={event.id} event={event} index={weddingEvents.indexOf(event)} />
+              <EventChapter key={event.id} event={event} index={events.indexOf(event)} />
             ))}
         </div>
       ))}
@@ -201,7 +197,8 @@ export function Celebrations() {
 }
 
 export function Timeline() {
-  const all = ceremonies();
+  const { events, days } = useEdition();
+  const all = ceremonies(events);
   return (
     <section
       id="timeline"
@@ -214,7 +211,7 @@ export function Timeline() {
         <LotusDivider />
       </header>
       <div className="timeline-days">
-        {celebrationDays.map((day, dayIndex) => (
+        {days.map((day, dayIndex) => (
           <div className="timeline-day" key={day.day} data-reveal style={stagger(dayIndex)}>
             <div className="day-heading">
               <span className="day-heading-numeral">{day.day}</span>

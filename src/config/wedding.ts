@@ -8,6 +8,8 @@ import baarat from "@/assets/baarat.webp";
 import reception from "@/assets/reception.webp";
 import receptionNight from "@/assets/reception-night.webp";
 import phere from "@/assets/phere.webp";
+import mayra from "@/assets/mayra.webp";
+import baaratSwaagat from "@/assets/baarat-swaagat.webp";
 import weddingSong from "@/assets/audio/wedding-song.mp3";
 
 /**
@@ -263,9 +265,79 @@ export const weddingEvents: WeddingEvent[] = [
   },
 ];
 
+/* ───────── Bride-side invitation: Mayra added, Baarat Swaagat instead of Baarat ───────── */
+const mayraEvent: WeddingEvent = {
+  id: "mayra",
+  title: "Mayra",
+  displayTitle: "Nanihaal Ka Pyaar",
+  date: "23 January 2027",
+  day: "23",
+  time: "4:00 PM",
+  start: "2027-01-23T16:00:00+05:30",
+  venueId: "vallabha-garden",
+  theme: "spiritual",
+  layout: "split",
+  description:
+    "The maternal family arrives with gifts, blessings and love — a cherished tradition of togetherness.",
+  illustration: mayra,
+  illustrationAlt:
+    "The bride in a red lehenga, blessed by her mama and maternal family bearing fruit thalis, sarees and gifts in a marigold-hung palace courtyard",
+};
+const baaratSwaagatEvent: WeddingEvent = {
+  id: "baarat-swaagat",
+  title: "Baarat Swaagat",
+  displayTitle: "Baarat Ka Swaagat",
+  date: "24 January 2027",
+  day: "24",
+  time: "12:00 PM",
+  start: "2027-01-24T12:00:00+05:30",
+  venueId: "vallabha-garden",
+  theme: "procession",
+  layout: "split",
+  description:
+    "Garlands, rose petals and open arms — we welcome the groom and his family with all our hearts.",
+  illustration: baaratSwaagat,
+  illustrationAlt:
+    "The bride in a red lehenga with her family holding aarti thalis and garlands, welcoming the groom at a flower-decked palace doorway",
+};
+const byStart = (a: WeddingEvent, b: WeddingEvent) => Date.parse(a.start) - Date.parse(b.start);
+
+export type InviteSide = "groom" | "bride";
+/** One invitation edition: its URL, schedule and which family is introduced first. */
+export type InviteEdition = {
+  side: InviteSide;
+  /** URL path this edition is served at. */
+  path: string;
+  familyOrder: [InviteSide, InviteSide];
+  events: WeddingEvent[];
+  days: CelebrationDay[];
+};
+export const invites: Record<InviteSide, InviteEdition> = {
+  groom: {
+    side: "groom",
+    path: "/ladkewale",
+    familyOrder: ["groom", "bride"],
+    events: weddingEvents,
+    days: celebrationDays,
+  },
+  bride: {
+    side: "bride",
+    path: "/ladkiwale",
+    familyOrder: ["bride", "groom"],
+    events: [
+      ...weddingEvents.filter((event) => event.id !== "baarat"),
+      mayraEvent,
+      baaratSwaagatEvent,
+    ].sort(byStart),
+    days: celebrationDays.map((day) =>
+      day.day === "24"
+        ? { ...day, subtitle: "A grand welcome, seven sacred vows, and an evening of celebration" }
+        : { ...day, subtitle: "Blessings at dawn, haldi and mayra by day, music under the stars" },
+    ),
+  },
+};
+
 /** Every individual ceremony (sub-slots expanded) with its parent chapter. */
-export function ceremonies() {
-  return weddingEvents.flatMap((event) =>
-    (event.schedule ?? [event]).map((slot) => ({ ...slot, event })),
-  );
+export function ceremonies(events: WeddingEvent[] = weddingEvents) {
+  return events.flatMap((event) => (event.schedule ?? [event]).map((slot) => ({ ...slot, event })));
 }

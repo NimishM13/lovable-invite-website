@@ -1,13 +1,8 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Menu, X, Share2, Link as LinkIcon, Check, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  weddingSettings as settings,
-  family,
-  venues,
-  weddingEvents,
-  type FamilySide,
-} from "@/config/wedding";
+import { weddingSettings as settings, family, venues, type FamilySide } from "@/config/wedding";
+import { invitationUrl, useCoupleNames, useEdition } from "./edition";
 import { artworkSources } from "@/config/artwork";
 import { Artwork, VenueLink } from "./primitives";
 import { ArchOutline, FloralCorner, LotusDivider, Mandala, Pavilion, Petals } from "./ornaments";
@@ -25,6 +20,7 @@ const NAV: [string, string][] = [
 ];
 
 function Navigation() {
+  const [first, second] = useCoupleNames();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -36,14 +32,10 @@ function Navigation() {
   }, [open]);
   return (
     <header className="invitation-nav">
-      <a
-        href="#home"
-        className="nav-monogram"
-        aria-label={`${settings.groom} and ${settings.bride}, back to top`}
-      >
-        {settings.groom[0]}
+      <a href="#home" className="nav-monogram" aria-label={`${first} and ${second}, back to top`}>
+        {first.charAt(0)}
         <span>&amp;</span>
-        {settings.bride[0]}
+        {second.charAt(0)}
       </a>
       <nav
         id="invitation-menu"
@@ -73,6 +65,7 @@ function Navigation() {
 }
 
 function Hero() {
+  const [first, second] = useCoupleNames();
   const wide = artworkSources(settings.illustrations.coverWide);
   return (
     <section id="home" className="hero-section section-anchor" aria-labelledby="hero-names">
@@ -101,9 +94,9 @@ function Hero() {
           Together with our families
         </p>
         <h1 id="hero-names" style={stagger(2)}>
-          <span className="name">{settings.groom}</span>
+          <span className="name">{first}</span>
           <span className="amp">&amp;</span>
-          <span className="name">{settings.bride}</span>
+          <span className="name">{second}</span>
         </h1>
         <div style={stagger(3)}>
           <LotusDivider />
@@ -152,6 +145,7 @@ function FamilyPanel({ side, name }: { side: FamilySide; name: string }) {
 }
 
 function Family() {
+  const [first, second] = useEdition().familyOrder;
   return (
     <section id="family" className="family-section section-anchor" aria-labelledby="family-title">
       <div className="family-heading" data-reveal>
@@ -171,12 +165,12 @@ function Family() {
         <p className="family-intro">{settings.familyBlessing}</p>
       </div>
       <div className="families">
-        <FamilyPanel side={family.groom} name={settings.groom} />
+        <FamilyPanel side={family[first]} name={settings[first]} />
         <div className="family-union" aria-hidden="true">
           <Mandala className="union-mandala" />
           <span>&amp;</span>
         </div>
-        <FamilyPanel side={family.bride} name={settings.bride} />
+        <FamilyPanel side={family[second]} name={settings[second]} />
       </div>
       <p className="family-blessing" data-reveal>
         {settings.blessing}
@@ -186,6 +180,7 @@ function Family() {
 }
 
 function Venues() {
+  const { events } = useEdition();
   return (
     <section id="venues" className="venues-section section-anchor" aria-labelledby="venues-title">
       <header data-reveal>
@@ -195,7 +190,7 @@ function Venues() {
       </header>
       <div className="venue-list">
         {Object.entries(venues).map(([id, venue], index) => {
-          const hosted = weddingEvents.filter((event) => event.venueId === id);
+          const hosted = events.filter((event) => event.venueId === id);
           return (
             <article className="venue-card" key={id} data-reveal style={stagger(index)}>
               <Pavilion className="venue-illustration" />
@@ -224,25 +219,28 @@ function Venues() {
   );
 }
 
+/** The link guests share: this side's public URL, or the current page when no siteUrl is set. */
 function useInvitationUrl() {
-  const [url, setUrl] = useState(settings.siteUrl);
+  const configured = invitationUrl(useEdition());
+  const [url, setUrl] = useState(configured);
   useEffect(() => {
-    if (!settings.siteUrl) setUrl(`${window.location.origin}${window.location.pathname}`);
-  }, []);
+    if (!configured) setUrl(`${window.location.origin}${window.location.pathname}`);
+  }, [configured]);
   return url;
 }
 
 function Finale() {
+  const [first, second] = useCoupleNames();
   const url = useInvitationUrl();
   const [status, setStatus] = useState("");
   const [manualUrl, setManualUrl] = useState("");
   const [canShare, setCanShare] = useState(false);
   useEffect(() => setCanShare(typeof navigator.share === "function"), []);
-  const text = `You're invited to celebrate the wedding festivities of ${settings.groom} & ${settings.bride}! ❤️\n${settings.dateText}\nWe'd love to celebrate these beautiful moments with you.`;
+  const text = `You're invited to celebrate the wedding festivities of ${first} & ${second}! ❤️\n${settings.dateText}\nWe'd love to celebrate these beautiful moments with you.`;
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
   const share = async () => {
     try {
-      await navigator.share({ title: `${settings.groom} Weds ${settings.bride}`, text, url });
+      await navigator.share({ title: `${first} Weds ${second}`, text, url });
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "AbortError"))
         setStatus("Sharing is unavailable here — try WhatsApp or copy the link");
@@ -285,9 +283,9 @@ function Finale() {
           With love,
         </p>
         <h2 id="finale-names" data-reveal style={stagger(1)}>
-          <span>{settings.groom}</span>
+          <span>{first}</span>
           <span className="amp">&amp;</span>
-          <span>{settings.bride}</span>
+          <span>{second}</span>
         </h2>
         <p className="finale-date" data-reveal style={stagger(2)}>
           {settings.dateText}

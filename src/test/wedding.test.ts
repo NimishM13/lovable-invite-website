@@ -26,7 +26,9 @@ describe("Wedding invitation", () => {
     expect(at("Sacred Wedding Phere")?.start).toBe("2027-01-24T13:30:00+05:30");
     expect(at("Reception")?.start).toBe("2027-01-24T20:00:00+05:30");
     expect(
-      ceremonies().map((slot) => slot.time).filter((time) => /11:30|8:00 PM|1:30 PM/.test(time)),
+      ceremonies()
+        .map((slot) => slot.time)
+        .filter((time) => /11:30|8:00 PM|1:30 PM/.test(time)),
     ).toEqual(["11:30 AM onwards", "8:00 PM onwards", "1:30 PM", "8:00 PM onwards"]);
   });
   it("never shows negative values after the celebration begins", () => {

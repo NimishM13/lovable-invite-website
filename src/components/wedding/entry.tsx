@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { weddingSettings as settings } from "@/config/wedding";
+import { useCoupleNames } from "./edition";
 import { LotusDivider, Mandala, Petals, Seal } from "./ornaments";
 
 const OPEN_MS = 1500;
@@ -10,6 +11,7 @@ const OPEN_MS_REDUCED = 250;
  * both leaves open onto the invitation. “Skip intro” enters immediately; Enter/Escape work too.
  */
 export function Entry({ onEnter, onGesture }: { onEnter: () => void; onGesture?: () => void }) {
+  const [first, second] = useCoupleNames();
   const [opening, setOpening] = useState(false);
   const screenRef = useRef<HTMLDivElement>(null);
   const done = useRef(false);
@@ -75,9 +77,9 @@ export function Entry({ onEnter, onGesture }: { onEnter: () => void; onGesture?:
         <div className="gate-copy">
           <p className="gate-eyebrow">The wedding of</p>
           <h1 id="entry-names" className="gate-names">
-            {settings.groom}
+            {first}
             <span>&amp;</span>
-            {settings.bride}
+            {second}
           </h1>
           <LotusDivider />
           <p className="gate-date">{settings.dateText}</p>
@@ -87,7 +89,7 @@ export function Entry({ onEnter, onGesture }: { onEnter: () => void; onGesture?:
             onClick={open}
             aria-label="Open the invitation"
           >
-            <Seal initials={[settings.groom.charAt(0), settings.bride.charAt(0)]} />
+            <Seal initials={[first.charAt(0), second.charAt(0)]} />
             <span>Tap the seal to open</span>
           </button>
         </div>
