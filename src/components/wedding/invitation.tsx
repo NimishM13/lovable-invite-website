@@ -1,8 +1,8 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { Menu, X, Share2, Link as LinkIcon, Check, MessageCircle } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { weddingSettings as settings, family, venues, type FamilySide } from "@/config/wedding";
-import { invitationUrl, useCoupleNames, useEdition } from "./edition";
+import { useCoupleNames, useEdition } from "./edition";
 import { artworkSources } from "@/config/artwork";
 import { Artwork, VenueLink } from "./primitives";
 import { ArchOutline, FloralCorner, LotusDivider, Mandala, Pavilion, Petals } from "./ornaments";
@@ -219,43 +219,8 @@ function Venues() {
   );
 }
 
-/** The link guests share: this side's public URL, or the current page when no siteUrl is set. */
-function useInvitationUrl() {
-  const configured = invitationUrl(useEdition());
-  const [url, setUrl] = useState(configured);
-  useEffect(() => {
-    if (!configured) setUrl(`${window.location.origin}${window.location.pathname}`);
-  }, [configured]);
-  return url;
-}
-
 function Finale() {
   const [first, second] = useCoupleNames();
-  const url = useInvitationUrl();
-  const [status, setStatus] = useState("");
-  const [manualUrl, setManualUrl] = useState("");
-  const [canShare, setCanShare] = useState(false);
-  useEffect(() => setCanShare(typeof navigator.share === "function"), []);
-  const text = `You're invited to celebrate the wedding festivities of ${first} & ${second}! ❤️\n${settings.dateText}\nWe'd love to celebrate these beautiful moments with you.`;
-  const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
-  const share = async () => {
-    try {
-      await navigator.share({ title: `${first} Weds ${second}`, text, url });
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError"))
-        setStatus("Sharing is unavailable here — try WhatsApp or copy the link");
-    }
-  };
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setStatus("Invitation link copied");
-      window.setTimeout(() => setStatus(""), 4000);
-    } catch {
-      setManualUrl(url);
-      setStatus("Select the invitation link to copy it");
-    }
-  };
   const finaleArt = artworkSources(settings.illustrations.finale);
   return (
     <section id="finale" className="finale-section section-anchor" aria-labelledby="finale-names">
@@ -293,40 +258,6 @@ function Finale() {
         <p className="finale-closing" data-reveal style={stagger(3)}>
           {settings.closing}
         </p>
-        <div className="share-controls" data-reveal style={stagger(4)}>
-          <Button variant="invitation" asChild>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-              <MessageCircle aria-hidden="true" />
-              Share on WhatsApp
-            </a>
-          </Button>
-          {canShare && (
-            <Button variant="stationery" onClick={share}>
-              <Share2 aria-hidden="true" />
-              More ways to share
-            </Button>
-          )}
-          <Button variant="stationery" onClick={copy}>
-            {status === "Invitation link copied" ? (
-              <Check aria-hidden="true" />
-            ) : (
-              <LinkIcon aria-hidden="true" />
-            )}
-            Copy invitation link
-          </Button>
-        </div>
-        <p className="share-status" role="status">
-          {status}
-        </p>
-        {manualUrl && (
-          <input
-            className="manual-link"
-            aria-label="Invitation link"
-            value={manualUrl}
-            readOnly
-            onFocus={(e) => e.target.select()}
-          />
-        )}
       </div>
       <footer>
         Made with love, for a lifetime of memories <span aria-hidden="true">❧</span>

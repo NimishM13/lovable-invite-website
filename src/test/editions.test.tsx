@@ -5,6 +5,7 @@ import { coupleNames, EditionProvider, invitationUrl } from "@/components/weddin
 import { Entry } from "@/components/wedding/entry";
 import { invitationHead } from "@/components/wedding/page";
 import { Timeline } from "@/components/wedding/celebrations";
+import { Invitation } from "@/components/wedding/invitation";
 
 const titles = (side: "groom" | "bride") =>
   ceremonies(invites[side].events).map((slot) => `${slot.event.day} ${slot.time} ${slot.title}`);
@@ -70,6 +71,20 @@ describe("Groom-side and bride-side invitations", () => {
     );
     const names = screen.getByRole("heading", { level: 1 }).textContent ?? "";
     expect(names.indexOf("Sanjana")).toBeLessThan(names.indexOf("Nimish"));
+  });
+
+  it("offers no sharing controls on either side", () => {
+    for (const side of ["groom", "bride"] as const) {
+      const { unmount } = render(
+        <EditionProvider value={invites[side]}>
+          <Invitation />
+        </EditionProvider>,
+      );
+      expect(document.getElementById("finale")).not.toBeNull();
+      expect(screen.queryByRole("link", { name: /whatsapp/i })).toBeNull();
+      expect(screen.queryByRole("button", { name: /share|copy/i })).toBeNull();
+      unmount();
+    }
   });
 
   it("renders the bride-side timeline from the bride-side events", () => {

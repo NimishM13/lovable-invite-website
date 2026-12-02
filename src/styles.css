@@ -404,9 +404,6 @@ main { overflow-x: clip; }
 .finale-copy h2 .amp { font-family: var(--font-script); font-weight: 400; color: var(--gold-ink); font-size: .66em; line-height: 1.2; }
 .finale-date { margin-top: 18px; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
 .finale-closing { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 21px; color: var(--muted); }
-.share-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 30px; margin-top: 36px; }
-.share-status { min-height: 28px; font-size: 14px; margin-top: 14px; color: var(--muted); }
-.manual-link { max-width: 100%; width: 420px; background: var(--paper-light); color: var(--charcoal); border: 1px solid var(--border); padding: 12px; font-size: 16px; }
 .finale-section footer { margin-top: 70px; font-size: 12px; letter-spacing: .12em; color: var(--muted); }
 .finale-section footer span { color: var(--gold); margin-left: 8px; font-size: 16px; }
 
@@ -561,7 +558,6 @@ main { overflow-x: clip; }
   .finale-window .corner.br { right: -24px; }
   .finale-copy { margin-top: 48px; }
   .finale-message { font-size: 26px; }
-  .share-controls { flex-direction: column; gap: 6px; }
   .finale-section footer { margin-top: 48px; }
 }
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
