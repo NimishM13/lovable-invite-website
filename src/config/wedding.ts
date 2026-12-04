@@ -151,7 +151,7 @@ export type WeddingEvent = EventSlot & {
 export const weddingEvents: WeddingEvent[] = [
   {
     id: "ganesh-kalash",
-    title: "Ganesh Pooja + Chalk / Kalash",
+    title: "Ganesh Pooja + Chaak / Kalash",
     displayTitle: "Mangal Aarambh",
     date: "23 January 2027",
     day: "23",
@@ -174,8 +174,8 @@ export const weddingEvents: WeddingEvent[] = [
       },
       {
         time: "9:00 AM – 10:30 AM",
-        title: "Chalk / Kalash",
-        displayTitle: "Chalk / Kalash",
+        title: "Chaak / Kalash",
+        displayTitle: "Chaak / Kalash",
         start: "2027-01-23T09:00:00+05:30",
         end: "2027-01-23T10:30:00+05:30",
       },

@@ -14,7 +14,7 @@ describe("Groom-side and bride-side invitations", () => {
   it("keeps the groom-side schedule unchanged", () => {
     expect(titles("groom")).toEqual([
       "23 8:00 AM Ganesh Pooja",
-      "23 9:00 AM – 10:30 AM Chalk / Kalash",
+      "23 9:00 AM – 10:30 AM Chaak / Kalash",
       "23 11:30 AM onwards Sagai & Haldi Carnival",
       "23 8:00 PM onwards Sangeet & DJ",
       "24 10:00 AM Baarat",
@@ -26,7 +26,7 @@ describe("Groom-side and bride-side invitations", () => {
   it("adds Mayra and replaces Baarat with Baarat Swaagat (11:30 AM) on the bride side", () => {
     expect(titles("bride")).toEqual([
       "23 8:00 AM Ganesh Pooja",
-      "23 9:00 AM – 10:30 AM Chalk / Kalash",
+      "23 9:00 AM – 10:30 AM Chaak / Kalash",
       "23 11:30 AM onwards Sagai & Haldi Carnival",
       "23 4:00 PM Mayra",
       "23 8:00 PM onwards Sangeet & DJ",

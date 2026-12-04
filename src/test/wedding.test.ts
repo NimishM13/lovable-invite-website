@@ -64,7 +64,7 @@ describe("Wedding invitation", () => {
     const all = ceremonies();
     expect(all.map((slot) => slot.title)).toEqual([
       "Ganesh Pooja",
-      "Chalk / Kalash",
+      "Chaak / Kalash",
       "Sagai & Haldi Carnival",
       "Sangeet & DJ",
       "Baarat",
